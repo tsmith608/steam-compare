@@ -27,16 +27,17 @@ function preparePublic(projectDir) {
   return pub;
 }
 
-export async function renderPlan({ plan, projectDir, out, onProgress, debug = false, frameRange = null, compositionId = "Edit" }) {
+export async function renderPlan({ plan, projectDir, out, onProgress, debug = false, frameRange = null, compositionId = "Edit", gl = null, concurrency = null }) {
   const pub = preparePublic(projectDir);
   const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion/index.jsx"), publicDir: pub });
   const inputProps = { plan: { ...plan, debug } };
-  const composition = await selectComposition({ serveUrl, id: compositionId, inputProps, browserExecutable: browser() });
+  const composition = await selectComposition({ serveUrl, id: compositionId, inputProps, browserExecutable: browser(), chromiumOptions: gl ? { gl } : {} });
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
   await renderMedia({
     composition, serveUrl, inputProps, codec: "h264", pixelFormat: "yuv420p", audioCodec: "aac", audioBitrate: "320k",
     outputLocation: out, browserExecutable: browser(), imageFormat: "jpeg", jpegQuality: 92, crf: 18, colorSpace: "bt709",
-    concurrency: Math.max(1, Math.min(8, (await import("node:os")).cpus().length)),
+    concurrency: concurrency || Math.max(1, Math.min(8, (await import("node:os")).cpus().length)),
+    chromiumOptions: gl ? { gl } : {}, timeoutInMilliseconds: 120000,
     frameRange,
     onProgress: ({ progress, renderedFrames, encodedFrames, stitchStage }) => onProgress?.({ progress, renderedFrames, encodedFrames, stage: stitchStage }),
   });
@@ -44,17 +45,17 @@ export async function renderPlan({ plan, projectDir, out, onProgress, debug = fa
 }
 
 // Still frames for inspection (PNG), from the same bundle and props as the video.
-export async function renderStills({ plan, projectDir, frames, outDir, compositionId = "Edit", scale = 0.5 }) {
+export async function renderStills({ plan, projectDir, frames, outDir, compositionId = "Edit", scale = 0.5, gl = null }) {
   const { renderStill } = await import("@remotion/renderer");
   const pub = preparePublic(projectDir);
   const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion/index.jsx"), publicDir: pub });
   const inputProps = { plan };
-  const composition = await selectComposition({ serveUrl, id: compositionId, inputProps, browserExecutable: browser() });
+  const composition = await selectComposition({ serveUrl, id: compositionId, inputProps, browserExecutable: browser(), chromiumOptions: gl ? { gl } : {} });
   fs.mkdirSync(outDir, { recursive: true });
   const out = [];
   for (const frame of frames) {
     const file = path.join(outDir, `f${String(frame).padStart(4, "0")}.png`);
-    await renderStill({ composition, serveUrl, inputProps, frame, output: file, scale, browserExecutable: browser() });
+    await renderStill({ composition, serveUrl, inputProps, frame, output: file, scale, browserExecutable: browser(), chromiumOptions: gl ? { gl } : {}, timeoutInMilliseconds: 120000 });
     out.push(file);
   }
   return out;
