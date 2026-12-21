@@ -501,8 +501,8 @@ function ShotMocap({ f, M, plan }) {
       <Soldier pose={pose} look={look} next={next} wipe={wipe} />
       {wipe > 0 && wipe < 1 ? <mesh position={[0, wipe * 2.05, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.42, 0.47, 48]} /><meshBasicMaterial color="#BFF3FF" transparent opacity={0.9} toneMapped={false} side={THREE.DoubleSide} /></mesh> : null}
       <Contact r={0.45} opacity={0.55} position={[0, 0.004, 0]} />
-      <group position={[-0.4, 3.0, ninetyZ]}>
-        <FitType text="99%" size={4.2} depth={1.1} color={P.amber} emissive={P.amber} emissiveIntensity={0.35 + 0.4 * pulses(f, [pts, rig, mesh, fin], 8)} metalness={0.4} roughness={0.35} />
+      <group position={[-0.4, 1.55, ninetyZ]}>
+        <FitType text="99%" safeY={0.42} size={4.2} depth={1.1} color={P.amber} emissive={P.amber} emissiveIntensity={0.35 + 0.4 * pulses(f, [pts, rig, mesh, fin], 8)} metalness={0.4} roughness={0.35} />
       </group>
       <pointLight position={[0, 3, ninetyZ + 3]} color={P.amber} intensity={40} distance={14} />
       {f >= pass ? <group position={[0, 0, doorZ]} rotation={[0, Math.PI, 0]}><Doorway open={1} /></group> : null}
@@ -540,9 +540,9 @@ function ShotBattlefield({ f, M, plan }) {
         const h = (6 + rand(i, 4) * 18) * g;
         return <mesh key={i} position={[-60 + i * 8 + rand(i, 1) * 3, h / 2, -70 - rand(i, 2) * 20]} castShadow><boxGeometry args={[6 + rand(i, 3) * 4, Math.max(0.01, h), 6]} /><meshStandardMaterial color="#9A8668" roughness={0.9} /></mesh>;
       })}
-      <group position={[0, drop(field, 12), -6]}><GroundType text="DEFILADE" size={2.3} color={P.bone} /></group>
-      {f >= early - 7 ? <group position={[0, drop(early, 10), 0.4]}><GroundType text="EARLY ACCESS" size={1.0} color={P.amber} /></group> : null}
-      {f >= date - 7 ? <group position={[0, drop(date, 10), 3.2]}><GroundType text="DECEMBER 15, 2026" size={0.75} color={P.bone} /></group> : null}
+      <group position={[0, drop(field, 12), -7.5]}><GroundType text="DEFILADE" size={2.3} color={P.bone} /></group>
+      {f >= early - 7 ? <group position={[0, drop(early, 10), -2.2]}><GroundType text="EARLY ACCESS" size={1.0} color={P.amber} /></group> : null}
+      {f >= date - 7 ? <group position={[0, drop(date, 10), 0.6]}><GroundType text="DECEMBER 15, 2026" size={0.75} color={P.bone} /></group> : null}
       <DustRing t={f - field} position={[0, 0, -6]} r0={6} spread={4} n={30} color="#B59D78" />
     </>
   );

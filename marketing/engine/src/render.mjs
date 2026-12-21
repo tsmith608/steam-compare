@@ -30,7 +30,7 @@ function preparePublic(projectDir) {
 export async function renderPlan({ plan, projectDir, out, onProgress, debug = false, frameRange = null, compositionId = "Edit", gl = null, concurrency = null }) {
   const pub = preparePublic(projectDir);
   const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion/index.jsx"), publicDir: pub });
-  const inputProps = { plan: { ...plan, debug } };
+  const inputProps = { plan: { ...plan, debug: debug || !!plan.debug } };
   const composition = await selectComposition({ serveUrl, id: compositionId, inputProps, browserExecutable: browser(), chromiumOptions: gl ? { gl } : {} });
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
   await renderMedia({
