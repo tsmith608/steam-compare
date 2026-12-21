@@ -49,6 +49,7 @@ function Seg({ len, r, r2 = r * 0.82, mat, rig, look, sx = 1, sz = 1 }) {
   if (!mat) return null;
   return (
     <group scale={[sx, 1, sz]}>
+      <mesh material={mat} castShadow><sphereGeometry args={[r * 1.02, 16, 12]} /></mesh>
       <mesh position={[0, -len * 0.3, 0]} material={mat} castShadow><capsuleGeometry args={[r, Math.max(0.01, len * 0.55 - r), 6, 14]} /></mesh>
       <mesh position={[0, -len * 0.68, 0]} material={mat} castShadow><capsuleGeometry args={[r2, Math.max(0.01, len * 0.5 - r2), 6, 14]} /></mesh>
     </group>

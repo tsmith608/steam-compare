@@ -1,6 +1,6 @@
 // Core 3D building blocks: palette, camera rig, 3D type, canvas textures, light beams.
 import { useThree } from "@react-three/fiber";
-import { useLayoutEffect, useMemo } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
@@ -161,6 +161,55 @@ export function Sky({ stops, radius = 400 }) {
     <mesh>
       <sphereGeometry args={[radius, 32, 16]} />
       <meshBasicMaterial map={t} side={THREE.BackSide} fog={false} depthWrite={false} toneMapped={false} />
+    </mesh>
+  );
+}
+
+// 3D type that always fits the vertical frame. After the camera is placed (Cam must come earlier in
+// the tree), it projects the text's bounding box and, if any part falls outside the safe area,
+// scales it down and slides it along the camera's right axis until it fits. Nothing is ever cropped
+// by the 9:16 frame. safeX / safeY are in NDC (1 = frame edge).
+const _v = new THREE.Vector3();
+export function FitType({ text, size = 1, depth = 0.2, safeX = 0.86, safeY = 0.9, slide = true, position = [0, 0, 0], rotation = [0, 0, 0], ...rest }) {
+  const ref = useRef();
+  const camera = useThree((s) => s.camera);
+  const g = useMemo(() => textGeo(text, size, depth), [text, size, depth]);
+  useLayoutEffect(() => {
+    const m = ref.current;
+    if (!m) return;
+    m.position.set(position[0], position[1], position[2]);
+    m.scale.setScalar(1);
+    camera.updateMatrixWorld(true);
+    m.updateWorldMatrix(true, false); // parents too: their matrices may not be computed yet this frame
+    const box = g.boundingBox;
+    const corners = [];
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+      const w = new THREE.Vector3(x, y, z).applyMatrix4(m.matrixWorld);
+      if (w.clone().applyMatrix4(camera.matrixWorldInverse).z > -0.05) return; // behind the lens: a pass-through
+      corners.push(w.project(camera));
+    }
+    const xs = corners.map((c) => c.x), ys = corners.map((c) => c.y);
+    const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+    const sc = Math.min(1, (2 * safeX) / w, (2 * safeY) / h);
+    m.scale.setScalar(sc);
+    if (!slide) return;
+    const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+    const hw = (w * sc) / 2, hh = (h * sc) / 2;
+    const fit = (c, half, lim) => (c + half > lim ? lim - (c + half) : c - half < -lim ? -lim - (c - half) : 0);
+    const dx = fit(cx, hw, safeX), dy = fit(cy, hh, safeY);
+    if (!dx && !dy) return;
+    const center = new THREE.Vector3().setFromMatrixPosition(m.matrixWorld);
+    const depthC = -center.clone().applyMatrix4(camera.matrixWorldInverse).z;
+    const halfH = depthC * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+    const up = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
+    const target = center.add(right.multiplyScalar(dx * halfH * camera.aspect)).add(up.multiplyScalar(dy * halfH));
+    if (m.parent) { m.parent.updateWorldMatrix(true, false); m.parent.worldToLocal(target); }
+    m.position.copy(target);
+  });
+  return (
+    <mesh ref={ref} geometry={g} position={position} rotation={rotation} castShadow receiveShadow>
+      <meshStandardMaterial color={rest.color ?? P.bone} emissive={rest.emissive ?? "#000"} emissiveIntensity={rest.emissiveIntensity ?? 0} metalness={rest.metalness ?? 0.1} roughness={rest.roughness ?? 0.45} />
     </mesh>
   );
 }

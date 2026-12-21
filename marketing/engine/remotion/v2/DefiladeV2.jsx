@@ -6,11 +6,11 @@ import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurren
 import { loadFont } from "@remotion/fonts";
 import { useEffect, useLayoutEffect, useState } from "react";
 import * as THREE from "three";
-import { Cam, Glow, Lights, P, Type3D, Contact, Beam, Sky, Puff } from "./kit/core.jsx";
+import { Cam, Glow, Lights, P, Type3D, FitType, Contact, Beam, Sky, Puff } from "./kit/core.jsx";
 import { City, HERO, MiniCity } from "./kit/city.jsx";
 import { Tank } from "./kit/tank.jsx";
 import { Soldier, gaitPose } from "./kit/soldier.jsx";
-import { Rifle, RIFLE_PARTS, MonitorRoom, screenTex, Sheet, Workbench, Scanner, Explosion, ShockRing, DustRing, Shards, Platform, Hatch, tileTex, Studio, Doorway, Terrain, GroundType } from "./kit/props.jsx";
+import { Rifle, RIFLE_PARTS, MonitorRoom, screenTex, Sheet, Workbench, Scanner, Explosion, ShockRing, DustRing, Shards, Platform, Hatch, tileTex, rivalTex, Studio, Doorway, Terrain, GroundType } from "./kit/props.jsx";
 import { E, arrive, build, clamp01, countBy, decay, keys, lerp, mix3, noise1, pulses, ramp, rand, spring, strike } from "./motion.js";
 import { canvasTex } from "./kit/core.jsx";
 
@@ -124,7 +124,7 @@ function ShotCityOpen({ f, M, loop = false }) {
   else if (f < whip) { const t = E.whip((f - (whip - 6)) / 6); pos = mix3(run, after, t); tgt = mix3(look0, [-6, 18, -62], t); fov = lerp(52, 46, t); roll = lerp(0, -0.12, t); }
   else {
     const t = clamp01((f - whip) / (crash - whip));
-    const mid = [9, 13.5, -56];
+    const mid = [1.5, 14, -50];
     const e = E.inHard(t);
     const p1 = mix3(after, mid, E.out(Math.min(1, t * 1.6)));
     pos = mix3(p1, [win[0] + 0.4, win[1], win[2]], e);
@@ -147,12 +147,6 @@ function ShotCityOpen({ f, M, loop = false }) {
       <DustRing t={f - tankHit} position={[tx + 3.3, 0, -8]} spread={1.2} n={14} />
       {/* searchlight sweeping the street */}
       <group position={[-34, 0, -130]} rotation={[0, 0, -0.35 + 0.25 * Math.sin(f / 40)]}><Beam length={70} radius={6} intensity={0.07} /></group>
-      {f >= whip - 1 ? (
-        <group position={[-1.2, tY, -50]} rotation={[0, 0.32, 0]}>
-          <Type3D text="THIS GAME" size={3.0} depth={0.9} color={P.bone} emissive="#FFE8C8" emissiveIntensity={0.35} />
-          <pointLight position={[0, 0, 4]} intensity={60 * (0.4 + decay(f, whip, 10))} distance={22} color="#FFE2B8" />
-        </group>
-      ) : null}
     </>
   );
 }
@@ -235,7 +229,7 @@ function ShotSheet({ f, M }) {
   // sheet: edge-on at flip → faces camera; rushes at the lens, arriving on "fly" with overshoot
   const face = E.out(clamp01(t / 14));
   const come = arrive(f, fly, 16, E.inHard);
-  const z = lerp(-9, -1.25, come) + 0.12 * spring(f, fly, { freq: 0.5, decay: 6 });
+  const z = lerp(-9, -2.05, come) + 0.12 * spring(f, fly, { freq: 0.5, decay: 6 });
   // after it arrives the camera tilts down so the page becomes the floor (scan3 → next sequence)
   const tilt = ramp(f, s3 - 10, s3 + 30, E.inOut);
   const rollCam = lerp(0.55, 0, E.out(clamp01(t / 26))) + 0.04 * spring(f, fly, { freq: 0.4, decay: 7 });
@@ -270,7 +264,7 @@ function ShotScanner({ f, M, plan }) {
   const lane = plan.lanes.hat.concat(plan.lanes.snare).filter((x) => x > fire && x < fold - 20).sort((a, b) => a - b);
   const wordAt = [fire, lane.find((x) => x > fire + 14) ?? fire + 20];
   const letters = IGT.split("").map((ch, i) => ({ ch, i, word: i < 7 ? 0 : 1 }));
-  const spacing = 0.3, x0 = -((IGT.length - 1) * spacing) / 2;
+  const spacing = 0.22, x0 = -((IGT.length - 1) * spacing) / 2;
   const orbit = (f - (fire - 12)) / (fold - fire + 12);
   const camA = lerp(-0.5, 0.45, E.inOut(clamp01(orbit)));
   const fold0 = ramp(f, fold - 10, fold, E.inHard);
@@ -299,7 +293,7 @@ function ShotScanner({ f, M, plan }) {
         const hot = p > 0.55 && p < 0.7 ? 1 : decay(f, land, 6);
         return (
           <group key={L.i} position={[a[0], a[1] + sp, a[2]]} rotation={[-(1 - p) * 2.5 * rand(L.i, 6) - foldRot, (1 - p) * 3 * (rand(L.i, 7) - 0.5), 0]}>
-            <Type3D text={L.ch} size={0.38} depth={0.14} color={P.bone} emissive={P.amber} emissiveIntensity={0.9 * hot} />
+            <Type3D text={L.ch} size={0.29} depth={0.12} color={P.bone} emissive={P.amber} emissiveIntensity={0.9 * hot} />
           </group>
         );
       })}
@@ -395,7 +389,7 @@ function ShotHeroSoldier({ f, M }) {
       <Contact r={0.6} opacity={0.6} position={[0, 0.005, 0]} />
       <DustRing t={f - boot} position={[-0.12, 0, 0.12]} r0={0.15} spread={0.9} n={20} color="#8C7A64" />
       <group position={[-0.2, 1.75, -3.4]} rotation={[0, 0.1, 0]}>
-        <Type3D text="SOLDIERS" size={1.25} depth={0.4} color={P.bone} emissive="#FFE2B0" emissiveIntensity={0.15 + 0.5 * decay(f, boot, 8)} />
+        <FitType text="SOLDIERS" size={1.25} depth={0.4} color={P.bone} emissive="#FFE2B0" emissiveIntensity={0.15 + 0.5 * decay(f, boot, 8)} />
       </group>
       <pointLight position={[0, 1.8, -2.5]} color={P.amber} intensity={10 + 40 * decay(f, boot, 8)} distance={7} />
     </>
@@ -420,7 +414,7 @@ function ShotHeroTank({ f, M }) {
       {/* the tank faces the camera; the turret swings round to lock on */}
       <Tank position={[0, 0, 0]} rotation={[0, -Math.PI / 2 + 0.35, 0]} turretYaw={yaw} gunPitch={0.03} suspension={susp} />
       <Contact r={4.2} opacity={0.5} position={[0, 0.005, 0]} />
-      <group position={[0, 3.6, -7.5]}><Type3D text="VEHICLES" size={1.7} depth={0.5} color={P.bone} emissive="#FFE2B0" emissiveIntensity={0.15 + 0.5 * decay(f, hit, 8)} /></group>
+      <group position={[0, 3.6, -7.5]}><FitType text="VEHICLES" size={1.7} depth={0.5} color={P.bone} emissive="#FFE2B0" emissiveIntensity={0.15 + 0.5 * decay(f, hit, 8)} /></group>
       <pointLight position={[0, 2.6, -5]} color={P.amber} intensity={20 + 60 * decay(f, hit, 8)} distance={10} />
       <DustRing t={f - hit} position={[0, 0, 0]} r0={2.6} spread={1.5} n={26} color="#8C7A64" />
     </>
@@ -445,7 +439,7 @@ function ShotHeroRifle({ f, M, plan }) {
       <Cam pos={[0.25, 0.15, 1.6 - 0.002 * (f - hit)]} target={[0.05, 0.02, 0]} fov={38} roll={0.08} />
       <Lights dir={[2, 3, 3]} keyColor="#FFE2B8" keyI={2.6} fill="#5D7290" fillI={0.5} rim={[-2, 1, -3]} rimColor="#FFB33B" rimI={3.2} shadowSize={2} />
       <Rifle parts={at} spin={spin} glow={0.6 * decay(f, hit, 6)} position={[0, 0, 0]} scale={1.15} />
-      <group position={[0, 0.25, -3.2]}><Type3D text="WEAPONS" size={0.55} depth={0.18} color={P.bone} emissive="#FFE2B0" emissiveIntensity={0.15 + 0.5 * decay(f, hit, 8)} /></group>
+      <group position={[0, 0.25, -3.2]}><FitType text="WEAPONS" size={0.55} depth={0.18} color={P.bone} emissive="#FFE2B0" emissiveIntensity={0.15 + 0.5 * decay(f, hit, 8)} /></group>
       <Glow position={[0.1, 0, 0]} size={1.4 * decay(f, hit, 5)} opacity={0.8} />
     </>
   );
@@ -467,7 +461,7 @@ function ShotFormation({ f, M }) {
       <Soldier pose={gaitPose(0, "plant", 1)} look="final" position={[-1.6, 0, 1.0]} rotation={[0, 0.3, 0]} />
       <Rifle position={[1.7, 1.3, 1.3]} spin={-0.5 + f * 0.01} scale={1.3} />
       <Contact r={0.6} position={[-1.6, 0.005, 1]} />
-      <group position={[-2.1, 3.4, -9]} rotation={[0, 0.12, 0]}><Type3D text="HUMAN-MADE" size={0.62} depth={0.45} color={P.amber} emissive={P.amber} emissiveIntensity={0.25 + 0.5 * decay(f, hit, 8)} /></group>
+      <group position={[-2.1, 3.4, -9]} rotation={[0, 0.12, 0]}><FitType text="HUMAN-MADE" size={0.62} depth={0.45} color={P.amber} emissive={P.amber} emissiveIntensity={0.25 + 0.5 * decay(f, hit, 8)} /></group>
       <pointLight position={[0, 4.4, -5]} color={P.amber} intensity={30} distance={12} />
     </>
   );
@@ -508,7 +502,7 @@ function ShotMocap({ f, M, plan }) {
       {wipe > 0 && wipe < 1 ? <mesh position={[0, wipe * 2.05, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.42, 0.47, 48]} /><meshBasicMaterial color="#BFF3FF" transparent opacity={0.9} toneMapped={false} side={THREE.DoubleSide} /></mesh> : null}
       <Contact r={0.45} opacity={0.55} position={[0, 0.004, 0]} />
       <group position={[-0.4, 3.0, ninetyZ]}>
-        <Type3D text="99%" size={4.2} depth={1.1} color={P.amber} emissive={P.amber} emissiveIntensity={0.35 + 0.4 * pulses(f, [pts, rig, mesh, fin], 8)} metalness={0.4} roughness={0.35} />
+        <FitType text="99%" size={4.2} depth={1.1} color={P.amber} emissive={P.amber} emissiveIntensity={0.35 + 0.4 * pulses(f, [pts, rig, mesh, fin], 8)} metalness={0.4} roughness={0.35} />
       </group>
       <pointLight position={[0, 3, ninetyZ + 3]} color={P.amber} intensity={40} distance={14} />
       {f >= pass ? <group position={[0, 0, doorZ]} rotation={[0, Math.PI, 0]}><Doorway open={1} /></group> : null}
@@ -590,6 +584,24 @@ function ShotClimb({ f, M }) {
       })}
       <Hatch open={0} position={[0, LEVELS * LEVEL_H, 0]} />
       <mesh position={[0, LEVELS * LEVEL_H + 0.28, 0]}><boxGeometry args={[0.06, 0.02, 3.4]} /><meshBasicMaterial color={P.amber} toneMapped={false} /></mesh>
+      {/* rivals: one per level; the climbing tile hits each from below on its accent and knocks it off */}
+      {[1, 2, 3, 4].map((lv) => {
+        const u = ups[lv - 1], t = f - u + 2; // contact a couple of frames before the tile seats
+        const side = lv % 2 ? 1 : -1;
+        let pos = [0, 0.55 + lv * LEVEL_H, 0.6], rot = [0, 0, 0];
+        if (t > 0) {
+          pos = [side * (0.085 * t + 0.0025 * t * t), pos[1] + 0.11 * t - 0.0045 * t * t, 0.6 + 0.035 * t];
+          rot = [0.025 * t, side * 0.012 * t, -side * 0.05 * t];
+        }
+        if (t > 70) return null;
+        return (
+          <group key={lv} position={pos} rotation={rot}>
+            <mesh castShadow><boxGeometry args={[3.0, 0.75, 0.7]} /><meshStandardMaterial attach="material-0" color="#33383E" /><meshStandardMaterial attach="material-1" color="#33383E" /><meshStandardMaterial attach="material-2" color="#3A4046" /><meshStandardMaterial attach="material-3" color="#3A4046" /><meshStandardMaterial attach="material-4" map={rivalTex(lv)} emissive="#ffffff" emissiveMap={rivalTex(lv)} emissiveIntensity={0.22} /><meshStandardMaterial attach="material-5" color="#33383E" /></mesh>
+            {t > 0 && t < 10 ? <Glow position={[-side * 1.4, -0.3, 0.4]} size={2.4 * (1 - t / 10)} color="#FFD08A" opacity={0.9} /> : null}
+          </group>
+        );
+      })}
+      {[1, 2, 3, 4].map((lv) => <Shards key={`s${lv}`} t={f - ups[lv - 1] + 2} position={[0, 0.2 + lv * LEVEL_H, 0.9]} />)}
       <group position={[0, tileY, 0.6]}>
         <mesh castShadow><boxGeometry args={[3.0, 0.75, 0.7]} /><meshStandardMaterial attach="material-0" color="#24292D" /><meshStandardMaterial attach="material-1" color="#24292D" /><meshStandardMaterial attach="material-2" color="#2E3338" /><meshStandardMaterial attach="material-3" color="#2E3338" /><meshStandardMaterial attach="material-4" map={tileTex()} emissive="#ffffff" emissiveMap={tileTex()} emissiveIntensity={0.35} /><meshStandardMaterial attach="material-5" color="#24292D" /></mesh>
         <pointLight position={[0, 0.5, 1.5]} color="#FFE2B0" intensity={8} distance={5} />
@@ -621,7 +633,7 @@ function ShotMonument({ f, M }) {
       <group position={[0, 0, -100]}>
         <Hatch open={1 + 0.06 * spring(f, drop, { freq: 0.5, decay: 6 })} />
         <group position={[0, riseY, 0]}>
-          <Type3D text="#1" size={4.6} depth={1.4} color="#F6E7C4" emissive="#FFC85A" emissiveIntensity={0.25 + 0.6 * decay(f, drop, 14)} metalness={0.55} roughness={0.25} />
+          <FitType text="#1" safeY={0.7} size={4.6} depth={1.4} color="#F6E7C4" emissive="#FFC85A" emissiveIntensity={0.25 + 0.6 * decay(f, drop, 14)} metalness={0.55} roughness={0.25} />
         </group>
         <pointLight position={[0, 4.5, 4]} color="#FFD27A" intensity={120 * flood} distance={30} />
         <pointLight position={[0, 3, -4]} color="#FFB33B" intensity={200 * flood} distance={30} />
@@ -699,8 +711,15 @@ function Tag({ text, f, from, to, x = 90, y = 210, color = P.amber }) {
 function Overlay({ f, M, plan }) {
   const c = plan.copy;
   const out = [];
+  // A: the game is named on the first hit, before anything else, and stays named in the corner
+  if (f < M("A.crash")) {
+    out.push(<Word key="a0" text="DEFILADE" at={M("A.tank")} f={f} align="center" y={250} size={176} color={P.amber} track="0.04em" />);
+    out.push(<Word key="a1" text="THIS GAME" at={M("A.whip")} f={f} align="center" y={860} size={190} />);
+    out.push(<Word key="a0b" text="EARLY ACCESS ON STEAM" at={M("A.tank") + 8} f={f} align="center" y={448} size={46} font="Inter" weight={700} track="0.12em" />);
+  }
+  out.push(<Tag key="name" text="DEFILADE" f={f} from={M("A.crash")} to={M("G.field")} y={110} color={P.bone} />);
   // B: the question builds word by word in the lower third
-  if (f >= M("B.fly") && f < M("C.text") - 12) {
+  if (f >= M("B.fly") && f < M("C.text") + 18) {
     out.push(<Word key="b1" text="HERE’S WHAT" at={M("B.fly")} f={f} x={90} y={1020} size={108} />);
     out.push(<Word key="b2" text="THEY USED" at={M("B.w2")} f={f} x={90} y={1132} size={108} />);
     out.push(<Word key="b3" text="IT FOR." at={M("B.w3")} f={f} x={90} y={1244} size={108} color={P.amber} />);
@@ -720,6 +739,7 @@ function Overlay({ f, M, plan }) {
   }
   // E4
   if (f >= M("E.formation") && f < M("F.vocal")) out.push(<Word key="hm" text="PER THE DEVELOPER" at={M("E.formation") + 6} f={f} align="center" y={300} size={56} font="Anton" color={P.bone} track="0.08em" />);
+  if (f >= M("E.formation") && f < M("F.vocal")) out.push(<Word key="svw" text="SOLDIERS  ·  VEHICLES  ·  WEAPONS" at={M("E.formation")} f={f} align="center" y={372} size={44} font="Inter" weight={700} color={P.amber} track="0.08em" />);
   // F: the statement builds around the runner
   if (f >= M("F.vocal") && f < M("F.pass") + 30) {
     out.push(<Word key="f1" text="ABOUT 99%" at={M("F.vocal")} f={f} align="center" y={250} size={132} color={P.amber} />);

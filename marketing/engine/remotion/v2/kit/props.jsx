@@ -7,33 +7,61 @@ import { Beam, canvasTex, Glow, P, Puff, Type3D } from "./core.jsx";
 import { rand } from "../motion.js";
 
 // ── generic, unbranded rifle (faces +x, ~1.05 m). parts[i].t = 0 exploded → 1 seated ──
+// Rifle built from bevelled side profiles (no raw boxes): every part is a smooth, closed solid and
+// the parts overlap at their joints so the assembled weapon reads as one object.
+const shp = (pts) => { const s = new THREE.Shape(); s.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach(([x, y]) => s.lineTo(x, y)); s.closePath(); return s; };
+const prof = (pts, depth, bevel = 0.006) => { const g = new THREE.ExtrudeGeometry(shp(pts), { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 6 }); g.translate(0, 0, -depth / 2); g.computeVertexNormals(); return g; };
+const RG = {};
+const rg = (k, fn) => RG[k] || (RG[k] = fn());
 export const RIFLE_PARTS = [
-  { id: "receiver", pos: [0, 0, 0], from: [0, 0, 0] },
-  { id: "barrel", pos: [0.52, 0.02, 0], from: [1.4, 0.3, 0.2] },
-  { id: "handguard", pos: [0.36, 0.0, 0], from: [0.6, 0.9, -0.5] },
-  { id: "stock", pos: [-0.42, -0.03, 0], from: [-1.2, 0.4, 0.4] },
-  { id: "grip", pos: [-0.1, -0.13, 0], from: [-0.3, -1.1, 0.3] },
-  { id: "mag", pos: [0.05, -0.17, 0], from: [0.4, -1.3, -0.4] },
-  { id: "optic", pos: [0.03, 0.1, 0], from: [0.1, 1.2, 0.2] },
+  { id: "receiver", from: [0, 0, 0] },
+  { id: "barrel", from: [1.4, 0.3, 0.2] },
+  { id: "handguard", from: [0.6, 0.9, -0.5] },
+  { id: "stock", from: [-1.2, 0.4, 0.4] },
+  { id: "grip", from: [-0.3, -1.1, 0.3] },
+  { id: "mag", from: [0.4, -1.3, -0.4] },
+  { id: "optic", from: [0.1, 1.2, 0.2] },
 ];
 export function Rifle({ parts = {}, spin = 0, glow = 0, ...rest }) {
-  const m = <meshStandardMaterial color="#26292B" metalness={0.65} roughness={0.38} emissive={P.amber} emissiveIntensity={glow} />;
-  const tan = <meshStandardMaterial color="#8A7A5C" metalness={0.15} roughness={0.7} emissive={P.amber} emissiveIntensity={glow * 0.6} />;
+  const m = <meshStandardMaterial color="#2A2D30" metalness={0.7} roughness={0.32} emissive={P.amber} emissiveIntensity={glow} />;
+  const tan = <meshStandardMaterial color="#8C7C5E" metalness={0.1} roughness={0.62} emissive={P.amber} emissiveIntensity={glow * 0.6} />;
   const at = (id) => {
     const p = RIFLE_PARTS.find((x) => x.id === id);
-    const t = parts[id] ?? 1;
-    const k = 1 - t;
-    return { position: [p.pos[0] + p.from[0] * k, p.pos[1] + p.from[1] * k, p.pos[2] + p.from[2] * k], rotation: [k * 1.4 * (rand(id.length, 1) - 0.5), k * 2 * (rand(id.length, 2) - 0.5), k * 1.2 * (rand(id.length, 3) - 0.5)] };
+    const k = 1 - (parts[id] ?? 1);
+    return { position: [p.from[0] * k, p.from[1] * k, p.from[2] * k], rotation: [k * 1.4 * (rand(id.length, 1) - 0.5), k * 2 * (rand(id.length, 2) - 0.5), k * 1.2 * (rand(id.length, 3) - 0.5)] };
   };
+  const recv = rg("recv", () => prof([[-0.15, -0.045], [0.0, -0.05], [0.02, -0.03], [0.11, -0.03], [0.13, -0.05], [0.22, -0.045], [0.23, -0.01], [0.23, 0.045], [-0.11, 0.05], [-0.16, 0.025]], 0.05));
+  const rail = rg("rail", () => prof([[-0.11, 0], [0.5, 0], [0.5, 0.016], [-0.11, 0.016]], 0.03, 0.004));
+  const stock = rg("stock", () => prof([[-0.14, 0.035], [-0.14, -0.035], [-0.3, -0.06], [-0.43, -0.085], [-0.47, -0.085], [-0.48, 0.0], [-0.47, 0.045], [-0.3, 0.045]], 0.045, 0.01));
+  const grip = rg("grip", () => prof([[-0.075, -0.035], [-0.02, -0.035], [-0.045, -0.17], [-0.065, -0.185], [-0.105, -0.175], [-0.095, -0.06]], 0.036, 0.01));
+  const mag = rg("mag", () => prof([[0.005, -0.03], [0.085, -0.03], [0.095, -0.09], [0.12, -0.17], [0.135, -0.215], [0.07, -0.23], [0.055, -0.18], [0.035, -0.1], [0.012, -0.05]], 0.034, 0.006));
+  const guard = rg("guard", () => { const g = new THREE.CylinderGeometry(0.04, 0.04, 0.3, 8, 1); g.rotateZ(Math.PI / 2); return g; });
   return (
     <group {...rest} rotation={[0, spin, 0]}>
-      <group {...at("receiver")}><mesh castShadow><boxGeometry args={[0.42, 0.11, 0.07]} />{m}</mesh><mesh position={[0, 0.065, 0]} castShadow><boxGeometry args={[0.42, 0.02, 0.05]} />{m}</mesh></group>
-      <group {...at("barrel")}><mesh rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.012, 0.014, 0.5, 10]} />{m}</mesh><mesh position={[0.27, 0, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.022, 0.022, 0.07, 10]} />{m}</mesh></group>
-      <group {...at("handguard")}><mesh castShadow><boxGeometry args={[0.32, 0.075, 0.075]} />{tan}</mesh>{[-0.1, 0, 0.1].map((x) => <mesh key={x} position={[x, 0, 0.039]}><boxGeometry args={[0.05, 0.03, 0.005]} />{m}</mesh>)}</group>
-      <group {...at("stock")}><mesh castShadow><boxGeometry args={[0.34, 0.1, 0.06]} />{tan}</mesh><mesh position={[-0.17, -0.02, 0]} castShadow><boxGeometry args={[0.04, 0.16, 0.065]} />{m}</mesh></group>
-      <group {...at("grip")}><mesh rotation={[0, 0, -0.3]} castShadow><boxGeometry args={[0.05, 0.14, 0.05]} />{tan}</mesh></group>
-      <group {...at("mag")}><mesh rotation={[0, 0, 0.18]} castShadow><boxGeometry args={[0.07, 0.2, 0.045]} />{m}</mesh></group>
-      <group {...at("optic")}><mesh rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.025, 0.025, 0.17, 14]} />{m}</mesh><mesh position={[0, -0.035, 0]} castShadow><boxGeometry args={[0.05, 0.03, 0.03]} />{m}</mesh></group>
+      <group {...at("receiver")}>
+        <mesh geometry={recv} castShadow>{m}</mesh>
+        <mesh geometry={rail} position={[0, 0.05, 0]} castShadow>{m}</mesh>
+        <mesh position={[-0.02, -0.01, 0.027]}><circleGeometry args={[0.012, 16]} />{tan}</mesh>
+        <mesh position={[0.06, -0.05, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow><torusGeometry args={[0.03, 0.006, 8, 20, Math.PI]} />{m}</mesh>
+      </group>
+      <group {...at("handguard")}>
+        <mesh geometry={guard} position={[0.37, 0.005, 0]} castShadow>{tan}</mesh>
+        {[0.29, 0.35, 0.41, 0.47].map((x) => <mesh key={x} position={[x, 0.005, 0.039]} rotation={[0, 0, 0]}><capsuleGeometry args={[0.006, 0.03, 4, 8]} />{m}</mesh>)}
+      </group>
+      <group {...at("barrel")}>
+        <mesh position={[0.62, 0.005, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.012, 0.014, 0.32, 14]} />{m}</mesh>
+        <mesh position={[0.79, 0.005, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.02, 0.018, 0.075, 14]} />{m}</mesh>
+        <mesh position={[0.53, 0.04, 0]} castShadow><capsuleGeometry args={[0.008, 0.03, 4, 8]} />{m}</mesh>
+      </group>
+      <group {...at("stock")}><mesh geometry={stock} castShadow>{tan}</mesh><mesh position={[-0.478, -0.02, 0]} castShadow><capsuleGeometry args={[0.025, 0.08, 4, 10]} />{m}</mesh></group>
+      <group {...at("grip")}><mesh geometry={grip} castShadow>{tan}</mesh></group>
+      <group {...at("mag")}><mesh geometry={mag} castShadow>{m}</mesh></group>
+      <group {...at("optic")}>
+        <mesh position={[0.06, 0.1, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.024, 0.024, 0.13, 20]} />{m}</mesh>
+        {[-0.005, 0.125].map((x) => <mesh key={x} position={[x, 0.1, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.03, 0.026, 0.03, 20]} />{m}</mesh>)}
+        <mesh position={[0.142, 0.1, 0]} rotation={[0, Math.PI / 2, 0]}><circleGeometry args={[0.024, 20]} /><meshStandardMaterial color="#3A6A8A" emissive="#5FC8FF" emissiveIntensity={0.6} metalness={0.9} roughness={0.1} /></mesh>
+        <mesh position={[0.06, 0.07, 0]} castShadow><capsuleGeometry args={[0.012, 0.05, 4, 8]} />{m}</mesh>
+      </group>
     </group>
   );
 }
@@ -229,6 +257,16 @@ export function tileTex() {
     const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, "#1B1F22"); gr.addColorStop(1, "#2A2F33"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
     g.fillStyle = P.amber; g.fillRect(0, 0, 18, h);
     g.font = "150px Anton"; g.fillStyle = P.bone; g.textBaseline = "middle"; g.fillText("DEFILADE", 60, h / 2 + 6);
+  });
+}
+// An unnamed rival game tile: no title, no art, just redaction bars. It stands for "another top
+// seller" without claiming which one (we have no verified launch-week chart to name them from).
+export function rivalTex(i) {
+  return canvasTex(`rival${i}`, 1024, 256, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, "#3A4048"); gr.addColorStop(1, "#4C535C"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = ["#7FA6C8", "#B98A6A", "#8CB08A", "#A88FBF"][i % 4]; g.fillRect(0, 0, 18, h);
+    g.fillStyle = "rgba(220,226,232,0.55)"; g.fillRect(60, 70, 420 + (i * 97) % 260, 58);
+    g.fillStyle = "rgba(220,226,232,0.28)"; g.fillRect(60, 152, 260 + (i * 53) % 180, 34);
   });
 }
 export function Platform({ w = 6, d = 3, lit = 1, ...rest }) {
