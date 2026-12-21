@@ -760,9 +760,16 @@ function Credits({ f, M, plan }) {
   const c = plan.credits.find((x) => f >= M(x.from) && f < M(x.to));
   if (!c) return null;
   const emph = c.from === "I.drop" ? decay(f, M("I.acc4"), 12) : 0;
+  // wrap at the " / " separators so no credit ever runs past the frame edge (max ~36 chars a line)
+  const lines = [];
+  for (const part of c.text.split(/\s+\/\s+/)) {
+    const last = lines[lines.length - 1];
+    if (last && (last + "  /  " + part).length <= 36) lines[lines.length - 1] = last + "  /  " + part;
+    else lines.push(part);
+  }
   return (
     <div style={{ position: "absolute", left: 0, width: 1080, top: 1478, textAlign: "center" }}>
-      <span style={{ display: "inline-block", padding: "10px 20px", background: `rgba(8,10,12,${0.75 + 0.2 * emph})`, borderRadius: 6, fontFamily: "Inter", fontWeight: 700, fontSize: 36, letterSpacing: "0.05em", color: P.bone, whiteSpace: "pre", transform: `scale(${1 + 0.06 * emph})`, outline: emph > 0.05 ? `3px solid rgba(255,179,59,${emph})` : "none" }}>{c.text}</span>
+      <span style={{ display: "inline-block", padding: "10px 20px", background: `rgba(8,10,12,${0.75 + 0.2 * emph})`, borderRadius: 6, fontFamily: "Inter", fontWeight: 700, fontSize: 36, letterSpacing: "0.05em", lineHeight: 1.3, maxWidth: 1000, color: P.bone, whiteSpace: "pre", transform: `scale(${1 + 0.06 * emph})`, outline: emph > 0.05 ? `3px solid rgba(255,179,59,${emph})` : "none" }}>{lines.join("\n")}</span>
     </div>
   );
 }

@@ -30,7 +30,7 @@ export default {
     { from: "B.flip", to: "C.clear", text: "SOURCE  /  DEVELOPER’S AI DISCLOSURE ON STEAM" },
     { from: "D.slam", to: "G.door", text: "PER THE DEVELOPER  /  STEAM PAGE, CAPTURED DEC 21, 2026" },
     { from: "G.field", to: "H.start", text: "STEAM  /  EARLY ACCESS RELEASE DATE" },
-    { from: "H.start", to: "I.drop", text: "ILLUSTRATION  /  RIVAL TILES ARE UNNAMED PLACEHOLDERS, NOT CHART DATA" },
+    { from: "H.start", to: "I.drop", text: "ILLUSTRATION  /  UNNAMED RIVAL TILES  /  NOT REAL CHART DATA" },
     { from: "I.drop", to: "J.back", text: "REPORTED BY WINDOWS CENTRAL  /  DEC 16, 2026  /  LAUNCH WEEK" },
   ],
   sequences: [
