@@ -1,0 +1,44 @@
+// Renders a validated plan to MP4 (H.264, yuv420p, AAC stereo, constant frame rate).
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { bundle } from "@remotion/bundler";
+import { renderMedia, selectComposition } from "@remotion/renderer";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function browser() {
+  if (process.env.REMOTION_BROWSER) return process.env.REMOTION_BROWSER;
+  const local = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
+  return fs.existsSync(local) ? local : null; // null: Remotion downloads its own
+}
+
+// The project's public folder: fonts plus the decoded master audio (never the original file).
+function preparePublic(projectDir) {
+  const pub = path.join(projectDir, "public");
+  fs.mkdirSync(path.join(pub, "fonts"), { recursive: true });
+  for (const f of fs.readdirSync(path.join(ROOT, "assets/fonts"))) fs.copyFileSync(path.join(ROOT, "assets/fonts", f), path.join(pub, "fonts", f));
+  const master = path.join(projectDir, "master.wav");
+  if (!fs.existsSync(master)) throw new Error(`No master.wav in ${projectDir}; run analyze first.`);
+  const dst = path.join(pub, "master.wav");
+  if (!fs.existsSync(dst) || fs.statSync(dst).size !== fs.statSync(master).size) {
+    try { fs.rmSync(dst, { force: true }); fs.linkSync(master, dst); } catch { fs.copyFileSync(master, dst); }
+  }
+  return pub;
+}
+
+export async function renderPlan({ plan, projectDir, out, onProgress, debug = false, frameRange = null }) {
+  const pub = preparePublic(projectDir);
+  const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion/index.jsx"), publicDir: pub });
+  const inputProps = { plan: { ...plan, debug } };
+  const composition = await selectComposition({ serveUrl, id: "Edit", inputProps, browserExecutable: browser() });
+  fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+  await renderMedia({
+    composition, serveUrl, inputProps, codec: "h264", pixelFormat: "yuv420p", audioCodec: "aac", audioBitrate: "320k",
+    outputLocation: out, browserExecutable: browser(), imageFormat: "jpeg", jpegQuality: 92, crf: 18, colorSpace: "bt709",
+    concurrency: Math.max(1, Math.min(8, (await import("node:os")).cpus().length)),
+    frameRange,
+    onProgress: ({ progress, renderedFrames, encodedFrames, stitchStage }) => onProgress?.({ progress, renderedFrames, encodedFrames, stage: stitchStage }),
+  });
+  return out;
+}
