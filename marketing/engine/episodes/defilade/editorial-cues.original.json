@@ -1,0 +1,413 @@
+{
+  "title": "Defilade | Dealbreaker?",
+  "format": "editorial cue sheet v1, adapt to renderer",
+  "reference_only": true,
+  "reference": "2026-12-20 20-27-48.mp4",
+  "reference_in_s": 29.395,
+  "reference_out_s_exclusive": 60.395,
+  "reference_duration_s": 31,
+  "reference_end_frame_exclusive_60fps": 1860,
+  "beat_index_origin": 0,
+  "payoff_beat": 40,
+  "reference_beats_source_s": [
+    29.395,
+    30.01,
+    30.62,
+    31.23,
+    31.84,
+    32.45,
+    33.07,
+    33.68,
+    34.285,
+    34.895,
+    35.505,
+    36.115,
+    36.725,
+    37.34,
+    37.95,
+    38.555,
+    39.17,
+    39.78,
+    40.39,
+    41.0,
+    41.61,
+    42.225,
+    42.835,
+    43.45,
+    44.06,
+    44.665,
+    45.275,
+    45.885,
+    46.5,
+    47.11,
+    47.715,
+    48.325,
+    48.94,
+    49.55,
+    50.165,
+    50.78,
+    51.385,
+    51.995,
+    52.61,
+    53.22,
+    53.83,
+    54.435,
+    55.045,
+    55.655,
+    56.26,
+    56.88,
+    57.495,
+    58.1,
+    58.715
+  ],
+  "sources": [
+    "https://store.steampowered.com/app/5246700/Defilade/",
+    "https://www.windowscentral.com/gaming/pc-gaming/defilade-steam-top-seller-ai-disclosure"
+  ],
+  "persistent_credits": [
+    {
+      "start_beat": 20,
+      "end_beat_exclusive": 32,
+      "text": "SOURCE  /  RBGAMES ON STEAM"
+    },
+    {
+      "start_beat": 40,
+      "end_beat_exclusive": 48,
+      "text": "WINDOWS CENTRAL  /  DEC 16, 2026"
+    }
+  ],
+  "events": [
+    {
+      "beat": 0,
+      "reference_source_s": 29.395,
+      "reference_local_s": 0.0,
+      "reference_frame_60fps": 0,
+      "operation": "replace",
+      "lines": [
+        "THIS GAME"
+      ],
+      "direction": "Start in motion, already inches above a miniature city at night. A searchlight crosses a rooftop. A thin amber selection square snaps around one building. Put the words above it, fully sharp on frame zero."
+    },
+    {
+      "beat": 1,
+      "reference_source_s": 30.01,
+      "reference_local_s": 0.615,
+      "reference_frame_60fps": 37,
+      "operation": "append",
+      "lines": [
+        "USED AI."
+      ],
+      "direction": "The light stops on the building. Amber type lands as one solid phrase directly below the white setup. Tiny dust keeps moving."
+    },
+    {
+      "beat": 2,
+      "reference_source_s": 30.62,
+      "reference_local_s": 1.225,
+      "reference_frame_60fps": 74,
+      "operation": "hold",
+      "lines": [],
+      "direction": "Glide toward a single lit square window. Keep the two lines still. Let the bass breathe."
+    },
+    {
+      "beat": 4,
+      "reference_source_s": 31.84,
+      "reference_local_s": 2.445,
+      "reference_frame_60fps": 147,
+      "operation": "replace",
+      "lines": [
+        "HERE’S WHAT"
+      ],
+      "direction": "Match the square window to an amber text cursor in a dark disclosure document. The camera keeps moving in the same direction."
+    },
+    {
+      "beat": 5,
+      "reference_source_s": 32.45,
+      "reference_local_s": 3.055,
+      "reference_frame_60fps": 183,
+      "operation": "append",
+      "lines": [
+        "THE DEV DISCLOSED."
+      ],
+      "direction": "Lock the cursor under DISCLOSED. Keep the full thought visible for three beats. A single underline travels toward the right edge."
+    },
+    {
+      "beat": 8,
+      "reference_source_s": 34.285,
+      "reference_local_s": 4.89,
+      "reference_frame_60fps": 293,
+      "operation": "replace",
+      "lines": [
+        "AI-ASSISTED",
+        "IN-GAME TEXT"
+      ],
+      "direction": "The underline becomes a line of printed type passing through a scanner. Small amber heading above, bold ivory item below. Leave the heading fixed through beat 15."
+    },
+    {
+      "beat": 10,
+      "reference_source_s": 35.505,
+      "reference_local_s": 6.11,
+      "reference_frame_60fps": 367,
+      "operation": "replace_detail",
+      "lines": [
+        "BUILDINGS"
+      ],
+      "direction": "Printed letterforms fold up into the city block. The first window stays exactly under the selection square. Replace only the item line."
+    },
+    {
+      "beat": 12,
+      "reference_source_s": 36.725,
+      "reference_local_s": 7.33,
+      "reference_frame_60fps": 440,
+      "operation": "replace_detail",
+      "lines": [
+        "SOME EFFECTS"
+      ],
+      "direction": "A dusty orange impact blooms behind the same roof. Keep the lettering clear of debris. The shock front reaches the square on this hit."
+    },
+    {
+      "beat": 14,
+      "reference_source_s": 37.95,
+      "reference_local_s": 8.555,
+      "reference_frame_60fps": 513,
+      "operation": "hold",
+      "lines": [],
+      "direction": "The expanding dust ring becomes a circular pool of light on paper. Let the last example remain legible. These are selected examples."
+    },
+    {
+      "beat": 16,
+      "reference_source_s": 39.17,
+      "reference_local_s": 9.775,
+      "reference_frame_60fps": 587,
+      "operation": "replace",
+      "lines": [
+        "KEEP READING."
+      ],
+      "direction": "Drop to near black around the pool of light. A second paragraph slides into the beam. Pause on KEEP READING. Make the viewer lean in."
+    },
+    {
+      "beat": 18,
+      "reference_source_s": 40.39,
+      "reference_local_s": 10.995,
+      "reference_frame_60fps": 660,
+      "operation": "hold",
+      "lines": [],
+      "direction": "The camera rises to a clean overhead workbench. Reveal three empty recesses in one physical surface. Do not populate them yet."
+    },
+    {
+      "beat": 20,
+      "reference_source_s": 41.61,
+      "reference_local_s": 12.215,
+      "reference_frame_60fps": 733,
+      "operation": "replace",
+      "lines": [
+        "HUMAN-MADE"
+      ],
+      "direction": "Set the heading above the three slots. Beneath it keep one small attribution, “SOURCE  /  RBGAMES ON STEAM”, through beat 31."
+    },
+    {
+      "beat": 21,
+      "reference_source_s": 42.225,
+      "reference_local_s": 12.83,
+      "reference_frame_60fps": 770,
+      "operation": "add_slot",
+      "lines": [
+        "SOLDIERS"
+      ],
+      "direction": "First exposed knock. Seat an original, unbranded miniature soldier in the left recess with a dry contact shadow. Its label appears exactly at contact."
+    },
+    {
+      "beat": 22,
+      "reference_source_s": 42.835,
+      "reference_local_s": 13.44,
+      "reference_frame_60fps": 806,
+      "operation": "add_slot",
+      "lines": [
+        "VEHICLES"
+      ],
+      "direction": "Second knock. A small armored truck locks into the center recess. Leave the first model and label visible."
+    },
+    {
+      "beat": 23,
+      "reference_source_s": 43.45,
+      "reference_local_s": 14.055,
+      "reference_frame_60fps": 843,
+      "operation": "add_slot",
+      "lines": [
+        "WEAPONS"
+      ],
+      "direction": "Third knock. A generic equipment silhouette locks into the right recess. The left and middle pieces stay put. No camera shake."
+    },
+    {
+      "beat": 24,
+      "reference_source_s": 44.06,
+      "reference_local_s": 14.665,
+      "reference_frame_60fps": 880,
+      "operation": "hold",
+      "lines": [],
+      "direction": "On the vocal entrance, change the motion from hard stops to a smooth orbit. Hold all three labels for one more beat and start moving toward the left figure."
+    },
+    {
+      "beat": 25,
+      "reference_source_s": 44.665,
+      "reference_local_s": 15.27,
+      "reference_frame_60fps": 916,
+      "operation": "replace",
+      "lines": [
+        "ABOUT 99%"
+      ],
+      "direction": "The figure fills the shot in a neutral capture studio. White tracking dots follow an original walking rig. The percentage appears all at once. Keep the source credit."
+    },
+    {
+      "beat": 26,
+      "reference_source_s": 45.275,
+      "reference_local_s": 15.88,
+      "reference_frame_60fps": 953,
+      "operation": "append",
+      "lines": [
+        "OF THE ANIMATIONS"
+      ],
+      "direction": "Camera tracks the figure side-on. Keep the foot planted through the next match cut. The number stays anchored."
+    },
+    {
+      "beat": 27,
+      "reference_source_s": 45.885,
+      "reference_local_s": 16.49,
+      "reference_frame_60fps": 989,
+      "operation": "append",
+      "lines": [
+        "CAME FROM HUMAN"
+      ],
+      "direction": "A line skeleton wraps around the same walking figure. Continue the identical stride across the cut."
+    },
+    {
+      "beat": 28,
+      "reference_source_s": 46.5,
+      "reference_local_s": 17.105,
+      "reference_frame_60fps": 1026,
+      "operation": "append",
+      "lines": [
+        "MOTION CAPTURE."
+      ],
+      "direction": "On foot contact, resolve the skeleton into a stylized field model with the same pose. Hold the complete statement through beat 31 with the figure still walking behind it."
+    },
+    {
+      "beat": 32,
+      "reference_source_s": 48.94,
+      "reference_local_s": 19.545,
+      "reference_frame_60fps": 1173,
+      "operation": "replace",
+      "lines": [
+        "DEFILADE",
+        "EARLY ACCESS  /  DEC 15, 2026"
+      ],
+      "direction": "Heavy hit. The planted boot becomes a map pin over the original rooftop. Cut wide to see the canal, bridge and city. Set the game name as typography, then hold this launch card for four beats."
+    },
+    {
+      "beat": 34,
+      "reference_source_s": 50.165,
+      "reference_local_s": 20.77,
+      "reference_frame_60fps": 1246,
+      "operation": "hold",
+      "lines": [],
+      "direction": "Rise until the rooftops resemble stacked horizontal rows. Keep the same square illuminated. Prepare the chart shape without showing a position."
+    },
+    {
+      "beat": 36,
+      "reference_source_s": 51.385,
+      "reference_local_s": 21.99,
+      "reference_frame_60fps": 1319,
+      "operation": "replace",
+      "lines": [
+        "STEAM",
+        "GLOBAL TOP SELLERS"
+      ],
+      "direction": "Turn the map rows into a typographic chart heading. Keep the actual result masked. No invented competitors, sales totals or intermediate positions."
+    },
+    {
+      "beat": 37,
+      "reference_source_s": 51.995,
+      "reference_local_s": 22.6,
+      "reference_frame_60fps": 1356,
+      "operation": "hold",
+      "lines": [],
+      "direction": "A horizontal shutter closes over the map. The heading remains. Pull the camera back a little."
+    },
+    {
+      "beat": 38,
+      "reference_source_s": 52.61,
+      "reference_local_s": 23.215,
+      "reference_frame_60fps": 1393,
+      "operation": "hold",
+      "lines": [],
+      "direction": "One last metallic latch seats. The amber square is the only light left in the center. Keep the rank hidden."
+    },
+    {
+      "beat": 39,
+      "reference_source_s": 53.22,
+      "reference_local_s": 23.825,
+      "reference_frame_60fps": 1430,
+      "operation": "hold",
+      "lines": [],
+      "direction": "On the downward sweep, collapse the square into a narrow slit. Dip toward silence visually. Do not preview the number, even for one frame."
+    },
+    {
+      "beat": 40,
+      "reference_source_s": 53.83,
+      "reference_local_s": 24.435,
+      "reference_frame_60fps": 1466,
+      "operation": "append",
+      "lines": [
+        "#1",
+        "DEFILADE"
+      ],
+      "direction": "Main bass return. On this exact frame the slit opens fully. A huge ivory #1 and the amber title are already sharp. Keep STEAM GLOBAL TOP SELLERS visible above. Add a small clear credit, “WINDOWS CENTRAL  /  DEC 16, 2026”. Light floods the map from behind the numeral."
+    },
+    {
+      "beat": 41,
+      "reference_source_s": 54.435,
+      "reference_local_s": 25.04,
+      "reference_frame_60fps": 1502,
+      "operation": "hold",
+      "lines": [],
+      "direction": "Let one soft ring of light travel outward. The number and title stay immobile. No counting up."
+    },
+    {
+      "beat": 42,
+      "reference_source_s": 55.045,
+      "reference_local_s": 25.65,
+      "reference_frame_60fps": 1539,
+      "operation": "hold",
+      "lines": [],
+      "direction": "The camera drifts back behind the type. Reveal the same little rooftop square below the numeral. Let the audience read the result."
+    },
+    {
+      "beat": 44,
+      "reference_source_s": 56.26,
+      "reference_local_s": 26.865,
+      "reference_frame_60fps": 1612,
+      "operation": "hold",
+      "lines": [],
+      "direction": "If a verified launch-week chart image has been supplied, match the #1 to its top row and hold the readable crop with the date and source. Otherwise keep the sourced graphic, with the number, game and chart name unchanged. No imitation storefront."
+    },
+    {
+      "beat": 46,
+      "reference_source_s": 57.495,
+      "reference_local_s": 28.1,
+      "reference_frame_60fps": 1686,
+      "operation": "hold",
+      "lines": [],
+      "direction": "Stop camera motion. Let the music carry the last two beats. Clear any particles near the source line."
+    },
+    {
+      "beat": 48,
+      "reference_source_s": 58.715,
+      "reference_local_s": 29.32,
+      "reference_frame_60fps": 1759,
+      "operation": "replace",
+      "lines": [
+        "DEALBREAKER?"
+      ],
+      "direction": "Last accent. Cut to the single illuminated window from the opening. Hold the question over the fading musical tail. Only the window moves, growing back toward the opening composition. End before the reference loops."
+    }
+  ]
+}

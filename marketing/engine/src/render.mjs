@@ -27,11 +27,11 @@ function preparePublic(projectDir) {
   return pub;
 }
 
-export async function renderPlan({ plan, projectDir, out, onProgress, debug = false, frameRange = null }) {
+export async function renderPlan({ plan, projectDir, out, onProgress, debug = false, frameRange = null, compositionId = "Edit" }) {
   const pub = preparePublic(projectDir);
   const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion/index.jsx"), publicDir: pub });
   const inputProps = { plan: { ...plan, debug } };
-  const composition = await selectComposition({ serveUrl, id: "Edit", inputProps, browserExecutable: browser() });
+  const composition = await selectComposition({ serveUrl, id: compositionId, inputProps, browserExecutable: browser() });
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
   await renderMedia({
     composition, serveUrl, inputProps, codec: "h264", pixelFormat: "yuv420p", audioCodec: "aac", audioBitrate: "320k",
@@ -40,5 +40,22 @@ export async function renderPlan({ plan, projectDir, out, onProgress, debug = fa
     frameRange,
     onProgress: ({ progress, renderedFrames, encodedFrames, stitchStage }) => onProgress?.({ progress, renderedFrames, encodedFrames, stage: stitchStage }),
   });
+  return out;
+}
+
+// Still frames for inspection (PNG), from the same bundle and props as the video.
+export async function renderStills({ plan, projectDir, frames, outDir, compositionId = "Edit", scale = 0.5 }) {
+  const { renderStill } = await import("@remotion/renderer");
+  const pub = preparePublic(projectDir);
+  const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion/index.jsx"), publicDir: pub });
+  const inputProps = { plan };
+  const composition = await selectComposition({ serveUrl, id: compositionId, inputProps, browserExecutable: browser() });
+  fs.mkdirSync(outDir, { recursive: true });
+  const out = [];
+  for (const frame of frames) {
+    const file = path.join(outDir, `f${String(frame).padStart(4, "0")}.png`);
+    await renderStill({ composition, serveUrl, inputProps, frame, output: file, scale, browserExecutable: browser() });
+    out.push(file);
+  }
   return out;
 }

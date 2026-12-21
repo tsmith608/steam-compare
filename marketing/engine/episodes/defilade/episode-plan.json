@@ -1,0 +1,1350 @@
+{
+ "version": 1,
+ "kind": "episode",
+ "episode": "defilade",
+ "title": "Defilade | Dealbreaker?",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "song": {
+  "analysis": "../bomber/analysis.json",
+  "master": "master.wav",
+  "bpm": 155.67,
+  "pulse_seconds": 0.7709
+ },
+ "excerpt": {
+  "startSeconds": 84.57,
+  "endSeconds": 114.31,
+  "durationSeconds": 29.74,
+  "frames": 1784
+ },
+ "anchors": {
+  "0": {
+   "sourceSeconds": 84.57,
+   "frame": 0
+  },
+  "21": {
+   "sourceSeconds": 96.134,
+   "frame": 694
+  },
+  "22": {
+   "sourceSeconds": 96.908,
+   "frame": 740
+  },
+  "23": {
+   "sourceSeconds": 97.675,
+   "frame": 786
+  },
+  "24": {
+   "sourceSeconds": 98.447,
+   "frame": 833
+  },
+  "32": {
+   "sourceSeconds": 103.079,
+   "frame": 1111
+  },
+  "39": {
+   "sourceSeconds": 106.925,
+   "frame": 1341
+  },
+  "40": {
+   "sourceSeconds": 107.694,
+   "frame": 1387
+  },
+  "48": {
+   "sourceSeconds": 112.71,
+   "frame": 1688
+  }
+ },
+ "return": {
+  "marker": "P07",
+  "sourceSeconds": 107.694,
+  "why": "low end +4.8 dB after the calmer section from 92.28 s; texture change on beat 24 at 98.45 s"
+ },
+ "beatFrames": {
+  "0": 0,
+  "1": 37,
+  "2": 69,
+  "3": 105,
+  "4": 128,
+  "5": 162,
+  "6": 208,
+  "7": 231,
+  "8": 269,
+  "9": 301,
+  "10": 324,
+  "11": 370,
+  "12": 393,
+  "13": 431,
+  "14": 463,
+  "15": 486,
+  "16": 532,
+  "17": 555,
+  "18": 591,
+  "19": 624,
+  "20": 671,
+  "21": 694,
+  "22": 740,
+  "23": 786,
+  "24": 833,
+  "25": 856,
+  "26": 902,
+  "27": 926,
+  "28": 971,
+  "29": 995,
+  "30": 1041,
+  "31": 1064,
+  "32": 1111,
+  "33": 1147,
+  "34": 1180,
+  "35": 1203,
+  "36": 1250,
+  "37": 1275,
+  "38": 1297,
+  "39": 1341,
+  "40": 1387,
+  "41": 1434,
+  "42": 1457,
+  "43": 1503,
+  "44": 1539,
+  "45": 1573,
+  "46": 1619,
+  "47": 1642,
+  "48": 1688
+ },
+ "events": [
+  {
+   "beat": 0,
+   "reference_source_s": 29.395,
+   "reference_local_s": 0,
+   "reference_frame_60fps": 0,
+   "operation": "replace",
+   "lines": [
+    "THIS GAME"
+   ],
+   "direction": "Start in motion, already inches above a miniature city at night. A searchlight crosses a rooftop. A thin amber selection square snaps around one building. Put the words above it, fully sharp on frame zero.",
+   "sourceSeconds": 84.57,
+   "localSeconds": 0,
+   "frame": 0,
+   "anchor": true
+  },
+  {
+   "beat": 1,
+   "reference_source_s": 30.01,
+   "reference_local_s": 0.615,
+   "reference_frame_60fps": 37,
+   "operation": "append",
+   "lines": [
+    "USED AI."
+   ],
+   "direction": "The light stops on the building. Amber type lands as one solid phrase directly below the white setup. Tiny dust keeps moving.",
+   "sourceSeconds": 85.18,
+   "localSeconds": 0.61,
+   "frame": 37,
+   "anchor": false
+  },
+  {
+   "beat": 2,
+   "reference_source_s": 30.62,
+   "reference_local_s": 1.225,
+   "reference_frame_60fps": 74,
+   "operation": "hold",
+   "lines": [],
+   "direction": "Glide toward a single lit square window. Keep the two lines still. Let the bass breathe.",
+   "sourceSeconds": 85.725,
+   "localSeconds": 1.155,
+   "frame": 69,
+   "anchor": false
+  },
+  {
+   "beat": 4,
+   "reference_source_s": 31.84,
+   "reference_local_s": 2.445,
+   "reference_frame_60fps": 147,
+   "operation": "replace",
+   "lines": [
+    "HERE’S WHAT"
+   ],
+   "direction": "Match the square window to an amber text cursor in a dark disclosure document. The camera keeps moving in the same direction.",
+   "sourceSeconds": 86.695,
+   "localSeconds": 2.125,
+   "frame": 128,
+   "anchor": false
+  },
+  {
+   "beat": 5,
+   "reference_source_s": 32.45,
+   "reference_local_s": 3.055,
+   "reference_frame_60fps": 183,
+   "operation": "append",
+   "lines": [
+    "THE DEV DISCLOSED."
+   ],
+   "direction": "Lock the cursor under DISCLOSED. Keep the full thought visible for three beats. A single underline travels toward the right edge.",
+   "sourceSeconds": 87.263,
+   "localSeconds": 2.693,
+   "frame": 162,
+   "anchor": false
+  },
+  {
+   "beat": 8,
+   "reference_source_s": 34.285,
+   "reference_local_s": 4.89,
+   "reference_frame_60fps": 293,
+   "operation": "replace",
+   "lines": [
+    "AI-ASSISTED",
+    "IN-GAME TEXT"
+   ],
+   "direction": "The underline becomes a line of printed type passing through a scanner. Small amber heading above, bold ivory item below. Leave the heading fixed through beat 15.",
+   "sourceSeconds": 89.054,
+   "localSeconds": 4.484,
+   "frame": 269,
+   "anchor": false
+  },
+  {
+   "beat": 10,
+   "reference_source_s": 35.505,
+   "reference_local_s": 6.11,
+   "reference_frame_60fps": 367,
+   "operation": "replace_detail",
+   "lines": [
+    "BUILDINGS"
+   ],
+   "direction": "Printed letterforms fold up into the city block. The first window stays exactly under the selection square. Replace only the item line.",
+   "sourceSeconds": 89.966,
+   "localSeconds": 5.396,
+   "frame": 324,
+   "anchor": false
+  },
+  {
+   "beat": 12,
+   "reference_source_s": 36.725,
+   "reference_local_s": 7.33,
+   "reference_frame_60fps": 440,
+   "operation": "replace_detail",
+   "lines": [
+    "SOME EFFECTS"
+   ],
+   "direction": "A dusty orange impact blooms behind the same roof. Keep the lettering clear of debris. The shock front reaches the square on this hit.",
+   "sourceSeconds": 91.124,
+   "localSeconds": 6.554,
+   "frame": 393,
+   "anchor": false
+  },
+  {
+   "beat": 14,
+   "reference_source_s": 37.95,
+   "reference_local_s": 8.555,
+   "reference_frame_60fps": 513,
+   "operation": "hold",
+   "lines": [],
+   "direction": "The expanding dust ring becomes a circular pool of light on paper. Let the last example remain legible. These are selected examples.",
+   "sourceSeconds": 92.279,
+   "localSeconds": 7.709,
+   "frame": 463,
+   "anchor": false
+  },
+  {
+   "beat": 16,
+   "reference_source_s": 39.17,
+   "reference_local_s": 9.775,
+   "reference_frame_60fps": 587,
+   "operation": "replace",
+   "lines": [
+    "KEEP READING."
+   ],
+   "direction": "Drop to near black around the pool of light. A second paragraph slides into the beam. Pause on KEEP READING. Make the viewer lean in.",
+   "sourceSeconds": 93.431,
+   "localSeconds": 8.861,
+   "frame": 532,
+   "anchor": false
+  },
+  {
+   "beat": 18,
+   "reference_source_s": 40.39,
+   "reference_local_s": 10.995,
+   "reference_frame_60fps": 660,
+   "operation": "hold",
+   "lines": [],
+   "direction": "The camera rises to a clean overhead workbench. Reveal three empty recesses in one physical surface. Do not populate them yet.",
+   "sourceSeconds": 94.427,
+   "localSeconds": 9.857,
+   "frame": 591,
+   "anchor": false
+  },
+  {
+   "beat": 20,
+   "reference_source_s": 41.61,
+   "reference_local_s": 12.215,
+   "reference_frame_60fps": 733,
+   "operation": "replace",
+   "lines": [
+    "HUMAN-MADE"
+   ],
+   "direction": "Set the heading above the three slots. Beneath it keep one small attribution, “SOURCE  /  RBGAMES ON STEAM”, through beat 31.",
+   "sourceSeconds": 95.747,
+   "localSeconds": 11.177,
+   "frame": 671,
+   "anchor": false
+  },
+  {
+   "beat": 21,
+   "reference_source_s": 42.225,
+   "reference_local_s": 12.83,
+   "reference_frame_60fps": 770,
+   "operation": "add_slot",
+   "lines": [
+    "SOLDIERS"
+   ],
+   "direction": "First exposed knock. Seat an original, unbranded miniature soldier in the left recess with a dry contact shadow. Its label appears exactly at contact.",
+   "sourceSeconds": 96.134,
+   "localSeconds": 11.564,
+   "frame": 694,
+   "anchor": true
+  },
+  {
+   "beat": 22,
+   "reference_source_s": 42.835,
+   "reference_local_s": 13.44,
+   "reference_frame_60fps": 806,
+   "operation": "add_slot",
+   "lines": [
+    "VEHICLES"
+   ],
+   "direction": "Second knock. A small armored truck locks into the center recess. Leave the first model and label visible.",
+   "sourceSeconds": 96.908,
+   "localSeconds": 12.338,
+   "frame": 740,
+   "anchor": true
+  },
+  {
+   "beat": 23,
+   "reference_source_s": 43.45,
+   "reference_local_s": 14.055,
+   "reference_frame_60fps": 843,
+   "operation": "add_slot",
+   "lines": [
+    "WEAPONS"
+   ],
+   "direction": "Third knock. A generic equipment silhouette locks into the right recess. The left and middle pieces stay put. No camera shake.",
+   "sourceSeconds": 97.675,
+   "localSeconds": 13.105,
+   "frame": 786,
+   "anchor": true
+  },
+  {
+   "beat": 24,
+   "reference_source_s": 44.06,
+   "reference_local_s": 14.665,
+   "reference_frame_60fps": 880,
+   "operation": "hold",
+   "lines": [],
+   "direction": "On the vocal entrance, change the motion from hard stops to a smooth orbit. Hold all three labels for one more beat and start moving toward the left figure.",
+   "sourceSeconds": 98.447,
+   "localSeconds": 13.877,
+   "frame": 833,
+   "anchor": true
+  },
+  {
+   "beat": 25,
+   "reference_source_s": 44.665,
+   "reference_local_s": 15.27,
+   "reference_frame_60fps": 916,
+   "operation": "replace",
+   "lines": [
+    "ABOUT 99%"
+   ],
+   "direction": "The figure fills the shot in a neutral capture studio. White tracking dots follow an original walking rig. The percentage appears all at once. Keep the source credit.",
+   "sourceSeconds": 98.836,
+   "localSeconds": 14.266,
+   "frame": 856,
+   "anchor": false
+  },
+  {
+   "beat": 26,
+   "reference_source_s": 45.275,
+   "reference_local_s": 15.88,
+   "reference_frame_60fps": 953,
+   "operation": "append",
+   "lines": [
+    "OF THE ANIMATIONS"
+   ],
+   "direction": "Camera tracks the figure side-on. Keep the foot planted through the next match cut. The number stays anchored.",
+   "sourceSeconds": 99.605,
+   "localSeconds": 15.035,
+   "frame": 902,
+   "anchor": false
+  },
+  {
+   "beat": 27,
+   "reference_source_s": 45.885,
+   "reference_local_s": 16.49,
+   "reference_frame_60fps": 989,
+   "operation": "append",
+   "lines": [
+    "CAME FROM HUMAN"
+   ],
+   "direction": "A line skeleton wraps around the same walking figure. Continue the identical stride across the cut.",
+   "sourceSeconds": 99.997,
+   "localSeconds": 15.427,
+   "frame": 926,
+   "anchor": false
+  },
+  {
+   "beat": 28,
+   "reference_source_s": 46.5,
+   "reference_local_s": 17.105,
+   "reference_frame_60fps": 1026,
+   "operation": "append",
+   "lines": [
+    "MOTION CAPTURE."
+   ],
+   "direction": "On foot contact, resolve the skeleton into a stylized field model with the same pose. Hold the complete statement through beat 31 with the figure still walking behind it.",
+   "sourceSeconds": 100.76,
+   "localSeconds": 16.19,
+   "frame": 971,
+   "anchor": false
+  },
+  {
+   "beat": 32,
+   "reference_source_s": 48.94,
+   "reference_local_s": 19.545,
+   "reference_frame_60fps": 1173,
+   "operation": "replace",
+   "lines": [
+    "DEFILADE",
+    "EARLY ACCESS  /  DEC 15, 2026"
+   ],
+   "direction": "Heavy hit. The planted boot becomes a map pin over the original rooftop. Cut wide to see the canal, bridge and city. Set the game name as typography, then hold this launch card for four beats.",
+   "sourceSeconds": 103.079,
+   "localSeconds": 18.509,
+   "frame": 1111,
+   "anchor": true
+  },
+  {
+   "beat": 34,
+   "reference_source_s": 50.165,
+   "reference_local_s": 20.77,
+   "reference_frame_60fps": 1246,
+   "operation": "hold",
+   "lines": [],
+   "direction": "Rise until the rooftops resemble stacked horizontal rows. Keep the same square illuminated. Prepare the chart shape without showing a position.",
+   "sourceSeconds": 104.237,
+   "localSeconds": 19.667,
+   "frame": 1180,
+   "anchor": false
+  },
+  {
+   "beat": 36,
+   "reference_source_s": 51.385,
+   "reference_local_s": 21.99,
+   "reference_frame_60fps": 1319,
+   "operation": "replace",
+   "lines": [
+    "STEAM",
+    "GLOBAL TOP SELLERS"
+   ],
+   "direction": "Turn the map rows into a typographic chart heading. Keep the actual result masked. No invented competitors, sales totals or intermediate positions.",
+   "sourceSeconds": 105.41,
+   "localSeconds": 20.84,
+   "frame": 1250,
+   "anchor": false
+  },
+  {
+   "beat": 37,
+   "reference_source_s": 51.995,
+   "reference_local_s": 22.6,
+   "reference_frame_60fps": 1356,
+   "operation": "hold",
+   "lines": [],
+   "direction": "A horizontal shutter closes over the map. The heading remains. Pull the camera back a little.",
+   "sourceSeconds": 105.819,
+   "localSeconds": 21.249,
+   "frame": 1275,
+   "anchor": false
+  },
+  {
+   "beat": 38,
+   "reference_source_s": 52.61,
+   "reference_local_s": 23.215,
+   "reference_frame_60fps": 1393,
+   "operation": "hold",
+   "lines": [],
+   "direction": "One last metallic latch seats. The amber square is the only light left in the center. Keep the rank hidden.",
+   "sourceSeconds": 106.179,
+   "localSeconds": 21.609,
+   "frame": 1297,
+   "anchor": false
+  },
+  {
+   "beat": 39,
+   "reference_source_s": 53.22,
+   "reference_local_s": 23.825,
+   "reference_frame_60fps": 1430,
+   "operation": "hold",
+   "lines": [],
+   "direction": "On the downward sweep, collapse the square into a narrow slit. Dip toward silence visually. Do not preview the number, even for one frame.",
+   "sourceSeconds": 106.925,
+   "localSeconds": 22.355,
+   "frame": 1341,
+   "anchor": true
+  },
+  {
+   "beat": 40,
+   "reference_source_s": 53.83,
+   "reference_local_s": 24.435,
+   "reference_frame_60fps": 1466,
+   "operation": "append",
+   "lines": [
+    "#1",
+    "DEFILADE"
+   ],
+   "direction": "Main bass return. On this exact frame the slit opens fully. A huge ivory #1 and the amber title are already sharp. Keep STEAM GLOBAL TOP SELLERS visible above. Add a small clear credit, “WINDOWS CENTRAL  /  DEC 16, 2026”. Light floods the map from behind the numeral.",
+   "sourceSeconds": 107.694,
+   "localSeconds": 23.124,
+   "frame": 1387,
+   "anchor": true
+  },
+  {
+   "beat": 41,
+   "reference_source_s": 54.435,
+   "reference_local_s": 25.04,
+   "reference_frame_60fps": 1502,
+   "operation": "hold",
+   "lines": [],
+   "direction": "Let one soft ring of light travel outward. The number and title stay immobile. No counting up.",
+   "sourceSeconds": 108.469,
+   "localSeconds": 23.899,
+   "frame": 1434,
+   "anchor": false
+  },
+  {
+   "beat": 42,
+   "reference_source_s": 55.045,
+   "reference_local_s": 25.65,
+   "reference_frame_60fps": 1539,
+   "operation": "hold",
+   "lines": [],
+   "direction": "The camera drifts back behind the type. Reveal the same little rooftop square below the numeral. Let the audience read the result.",
+   "sourceSeconds": 108.852,
+   "localSeconds": 24.282,
+   "frame": 1457,
+   "anchor": false
+  },
+  {
+   "beat": 44,
+   "reference_source_s": 56.26,
+   "reference_local_s": 26.865,
+   "reference_frame_60fps": 1612,
+   "operation": "hold",
+   "lines": [],
+   "direction": "If a verified launch-week chart image has been supplied, match the #1 to its top row and hold the readable crop with the date and source. Otherwise keep the sourced graphic, with the number, game and chart name unchanged. No imitation storefront.",
+   "sourceSeconds": 110.214,
+   "localSeconds": 25.644,
+   "frame": 1539,
+   "anchor": false
+  },
+  {
+   "beat": 46,
+   "reference_source_s": 57.495,
+   "reference_local_s": 28.1,
+   "reference_frame_60fps": 1686,
+   "operation": "hold",
+   "lines": [],
+   "direction": "Stop camera motion. Let the music carry the last two beats. Clear any particles near the source line.",
+   "sourceSeconds": 111.549,
+   "localSeconds": 26.979,
+   "frame": 1619,
+   "anchor": false
+  },
+  {
+   "beat": 48,
+   "reference_source_s": 58.715,
+   "reference_local_s": 29.32,
+   "reference_frame_60fps": 1759,
+   "operation": "replace",
+   "lines": [
+    "DEALBREAKER?"
+   ],
+   "direction": "Last accent. Cut to the single illuminated window from the opening. Hold the question over the fading musical tail. Only the window moves, growing back toward the opening composition. End before the reference loops.",
+   "sourceSeconds": 112.71,
+   "localSeconds": 28.14,
+   "frame": 1688,
+   "anchor": true
+  }
+ ],
+ "credits": [
+  {
+   "start_beat": 20,
+   "end_beat_exclusive": 32,
+   "text": "SOURCE  /  RBGAMES ON STEAM"
+  },
+  {
+   "start_beat": 40,
+   "end_beat_exclusive": 48,
+   "text": "WINDOWS CENTRAL  /  DEC 16, 2026"
+  }
+ ],
+ "sources": [
+  "https://store.steampowered.com/app/5246700/Defilade/",
+  "https://www.windowscentral.com/gaming/pc-gaming/defilade-steam-top-seller-ai-disclosure"
+ ],
+ "pulses": [
+  {
+   "frame": 0,
+   "bar": true
+  },
+  {
+   "frame": 23,
+   "bar": false
+  },
+  {
+   "frame": 46,
+   "bar": false
+  },
+  {
+   "frame": 69,
+   "bar": false
+  },
+  {
+   "frame": 92,
+   "bar": true
+  },
+  {
+   "frame": 116,
+   "bar": false
+  },
+  {
+   "frame": 139,
+   "bar": false
+  },
+  {
+   "frame": 162,
+   "bar": false
+  },
+  {
+   "frame": 185,
+   "bar": true
+  },
+  {
+   "frame": 208,
+   "bar": false
+  },
+  {
+   "frame": 231,
+   "bar": false
+  },
+  {
+   "frame": 255,
+   "bar": false
+  },
+  {
+   "frame": 278,
+   "bar": true
+  },
+  {
+   "frame": 301,
+   "bar": false
+  },
+  {
+   "frame": 324,
+   "bar": false
+  },
+  {
+   "frame": 347,
+   "bar": false
+  },
+  {
+   "frame": 370,
+   "bar": true
+  },
+  {
+   "frame": 393,
+   "bar": false
+  },
+  {
+   "frame": 416,
+   "bar": false
+  },
+  {
+   "frame": 440,
+   "bar": false
+  },
+  {
+   "frame": 463,
+   "bar": true
+  },
+  {
+   "frame": 486,
+   "bar": false
+  },
+  {
+   "frame": 509,
+   "bar": false
+  },
+  {
+   "frame": 532,
+   "bar": false
+  },
+  {
+   "frame": 555,
+   "bar": true
+  },
+  {
+   "frame": 578,
+   "bar": false
+  },
+  {
+   "frame": 601,
+   "bar": false
+  },
+  {
+   "frame": 624,
+   "bar": false
+  },
+  {
+   "frame": 648,
+   "bar": true
+  },
+  {
+   "frame": 671,
+   "bar": false
+  },
+  {
+   "frame": 694,
+   "bar": false
+  },
+  {
+   "frame": 717,
+   "bar": false
+  },
+  {
+   "frame": 740,
+   "bar": true
+  },
+  {
+   "frame": 763,
+   "bar": false
+  },
+  {
+   "frame": 786,
+   "bar": false
+  },
+  {
+   "frame": 809,
+   "bar": false
+  },
+  {
+   "frame": 833,
+   "bar": true
+  },
+  {
+   "frame": 856,
+   "bar": false
+  },
+  {
+   "frame": 879,
+   "bar": false
+  },
+  {
+   "frame": 902,
+   "bar": false
+  },
+  {
+   "frame": 926,
+   "bar": true
+  },
+  {
+   "frame": 948,
+   "bar": false
+  },
+  {
+   "frame": 971,
+   "bar": false
+  },
+  {
+   "frame": 995,
+   "bar": false
+  },
+  {
+   "frame": 1018,
+   "bar": true
+  },
+  {
+   "frame": 1041,
+   "bar": false
+  },
+  {
+   "frame": 1064,
+   "bar": false
+  },
+  {
+   "frame": 1088,
+   "bar": false
+  },
+  {
+   "frame": 1111,
+   "bar": true
+  },
+  {
+   "frame": 1134,
+   "bar": false
+  },
+  {
+   "frame": 1157,
+   "bar": false
+  },
+  {
+   "frame": 1180,
+   "bar": false
+  },
+  {
+   "frame": 1203,
+   "bar": true
+  },
+  {
+   "frame": 1228,
+   "bar": false
+  },
+  {
+   "frame": 1250,
+   "bar": false
+  },
+  {
+   "frame": 1273,
+   "bar": false
+  },
+  {
+   "frame": 1297,
+   "bar": true
+  },
+  {
+   "frame": 1321,
+   "bar": false
+  },
+  {
+   "frame": 1341,
+   "bar": false
+  },
+  {
+   "frame": 1363,
+   "bar": false
+  },
+  {
+   "frame": 1387,
+   "bar": true
+  },
+  {
+   "frame": 1411,
+   "bar": false
+  },
+  {
+   "frame": 1434,
+   "bar": false
+  },
+  {
+   "frame": 1457,
+   "bar": false
+  },
+  {
+   "frame": 1480,
+   "bar": true
+  },
+  {
+   "frame": 1503,
+   "bar": false
+  },
+  {
+   "frame": 1526,
+   "bar": false
+  },
+  {
+   "frame": 1549,
+   "bar": false
+  },
+  {
+   "frame": 1573,
+   "bar": true
+  },
+  {
+   "frame": 1596,
+   "bar": false
+  },
+  {
+   "frame": 1619,
+   "bar": false
+  },
+  {
+   "frame": 1642,
+   "bar": false
+  },
+  {
+   "frame": 1665,
+   "bar": true
+  },
+  {
+   "frame": 1688,
+   "bar": false
+  },
+  {
+   "frame": 1712,
+   "bar": false
+  },
+  {
+   "frame": 1735,
+   "bar": false
+  },
+  {
+   "frame": 1758,
+   "bar": true
+  },
+  {
+   "frame": 1781,
+   "bar": false
+  }
+ ],
+ "hits": [
+  {
+   "frame": 0,
+   "strength": 0.814
+  },
+  {
+   "frame": 23,
+   "strength": 1
+  },
+  {
+   "frame": 37,
+   "strength": 0.638
+  },
+  {
+   "frame": 46,
+   "strength": 0.884
+  },
+  {
+   "frame": 59,
+   "strength": 0.8
+  },
+  {
+   "frame": 69,
+   "strength": 0.826
+  },
+  {
+   "frame": 92,
+   "strength": 0.912
+  },
+  {
+   "frame": 98,
+   "strength": 0.383
+  },
+  {
+   "frame": 105,
+   "strength": 0.558
+  },
+  {
+   "frame": 116,
+   "strength": 0.794
+  },
+  {
+   "frame": 128,
+   "strength": 0.563
+  },
+  {
+   "frame": 139,
+   "strength": 0.879
+  },
+  {
+   "frame": 142,
+   "strength": 0.426
+  },
+  {
+   "frame": 150,
+   "strength": 0.777
+  },
+  {
+   "frame": 162,
+   "strength": 0.889
+  },
+  {
+   "frame": 185,
+   "strength": 0.95
+  },
+  {
+   "frame": 208,
+   "strength": 0.999
+  },
+  {
+   "frame": 221,
+   "strength": 0.591
+  },
+  {
+   "frame": 231,
+   "strength": 1
+  },
+  {
+   "frame": 269,
+   "strength": 0.517
+  },
+  {
+   "frame": 278,
+   "strength": 0.808
+  },
+  {
+   "frame": 291,
+   "strength": 0.556
+  },
+  {
+   "frame": 301,
+   "strength": 0.699
+  },
+  {
+   "frame": 314,
+   "strength": 0.5
+  },
+  {
+   "frame": 324,
+   "strength": 0.78
+  },
+  {
+   "frame": 370,
+   "strength": 0.875
+  },
+  {
+   "frame": 393,
+   "strength": 0.922
+  },
+  {
+   "frame": 416,
+   "strength": 0.777
+  },
+  {
+   "frame": 431,
+   "strength": 0.718
+  },
+  {
+   "frame": 440,
+   "strength": 0.817
+  },
+  {
+   "frame": 463,
+   "strength": 0.931
+  },
+  {
+   "frame": 486,
+   "strength": 0.688
+  },
+  {
+   "frame": 509,
+   "strength": 0.833
+  },
+  {
+   "frame": 520,
+   "strength": 0.562
+  },
+  {
+   "frame": 532,
+   "strength": 0.692
+  },
+  {
+   "frame": 555,
+   "strength": 0.88
+  },
+  {
+   "frame": 578,
+   "strength": 0.927
+  },
+  {
+   "frame": 591,
+   "strength": 0.585
+  },
+  {
+   "frame": 601,
+   "strength": 1
+  },
+  {
+   "frame": 613,
+   "strength": 0.723
+  },
+  {
+   "frame": 624,
+   "strength": 0.765
+  },
+  {
+   "frame": 648,
+   "strength": 0.754
+  },
+  {
+   "frame": 683,
+   "strength": 0.544
+  },
+  {
+   "frame": 694,
+   "strength": 0.64
+  },
+  {
+   "frame": 717,
+   "strength": 0.604
+  },
+  {
+   "frame": 740,
+   "strength": 0.938
+  },
+  {
+   "frame": 763,
+   "strength": 1
+  },
+  {
+   "frame": 777,
+   "strength": 0.667
+  },
+  {
+   "frame": 786,
+   "strength": 0.709
+  },
+  {
+   "frame": 809,
+   "strength": 0.894
+  },
+  {
+   "frame": 833,
+   "strength": 0.773
+  },
+  {
+   "frame": 845,
+   "strength": 0.394
+  },
+  {
+   "frame": 856,
+   "strength": 0.757
+  },
+  {
+   "frame": 879,
+   "strength": 0.843
+  },
+  {
+   "frame": 902,
+   "strength": 0.882
+  },
+  {
+   "frame": 948,
+   "strength": 0.915
+  },
+  {
+   "frame": 960,
+   "strength": 0.62
+  },
+  {
+   "frame": 971,
+   "strength": 1
+  },
+  {
+   "frame": 983,
+   "strength": 0.549
+  },
+  {
+   "frame": 995,
+   "strength": 0.933
+  },
+  {
+   "frame": 1018,
+   "strength": 0.853
+  },
+  {
+   "frame": 1041,
+   "strength": 0.669
+  },
+  {
+   "frame": 1055,
+   "strength": 0.523
+  },
+  {
+   "frame": 1064,
+   "strength": 0.765
+  },
+  {
+   "frame": 1088,
+   "strength": 0.7
+  },
+  {
+   "frame": 1111,
+   "strength": 0.853
+  },
+  {
+   "frame": 1119,
+   "strength": 0.473
+  },
+  {
+   "frame": 1134,
+   "strength": 0.718
+  },
+  {
+   "frame": 1147,
+   "strength": 0.609
+  },
+  {
+   "frame": 1157,
+   "strength": 0.733
+  },
+  {
+   "frame": 1169,
+   "strength": 0.671
+  },
+  {
+   "frame": 1180,
+   "strength": 0.578
+  },
+  {
+   "frame": 1203,
+   "strength": 0.564
+  },
+  {
+   "frame": 1217,
+   "strength": 0.57
+  },
+  {
+   "frame": 1229,
+   "strength": 0.586
+  },
+  {
+   "frame": 1252,
+   "strength": 0.885
+  },
+  {
+   "frame": 1275,
+   "strength": 0.496
+  },
+  {
+   "frame": 1297,
+   "strength": 0.543
+  },
+  {
+   "frame": 1321,
+   "strength": 0.428
+  },
+  {
+   "frame": 1333,
+   "strength": 0.48
+  },
+  {
+   "frame": 1363,
+   "strength": 0.417
+  },
+  {
+   "frame": 1387,
+   "strength": 1
+  },
+  {
+   "frame": 1411,
+   "strength": 0.584
+  },
+  {
+   "frame": 1457,
+   "strength": 0.551
+  },
+  {
+   "frame": 1480,
+   "strength": 0.538
+  },
+  {
+   "frame": 1503,
+   "strength": 0.576
+  },
+  {
+   "frame": 1512,
+   "strength": 0.59
+  },
+  {
+   "frame": 1516,
+   "strength": 0.511
+  },
+  {
+   "frame": 1526,
+   "strength": 0.995
+  },
+  {
+   "frame": 1532,
+   "strength": 0.526
+  },
+  {
+   "frame": 1539,
+   "strength": 0.543
+  },
+  {
+   "frame": 1549,
+   "strength": 0.886
+  },
+  {
+   "frame": 1573,
+   "strength": 0.864
+  },
+  {
+   "frame": 1580,
+   "strength": 0.443
+  },
+  {
+   "frame": 1585,
+   "strength": 0.456
+  },
+  {
+   "frame": 1596,
+   "strength": 0.984
+  },
+  {
+   "frame": 1619,
+   "strength": 1
+  },
+  {
+   "frame": 1631,
+   "strength": 0.43
+  },
+  {
+   "frame": 1642,
+   "strength": 0.95
+  },
+  {
+   "frame": 1665,
+   "strength": 0.892
+  },
+  {
+   "frame": 1678,
+   "strength": 0.436
+  },
+  {
+   "frame": 1688,
+   "strength": 0.898
+  },
+  {
+   "frame": 1709,
+   "strength": 0.797
+  },
+  {
+   "frame": 1712,
+   "strength": 0.71
+  },
+  {
+   "frame": 1724,
+   "strength": 0.501
+  },
+  {
+   "frame": 1735,
+   "strength": 0.757
+  },
+  {
+   "frame": 1755,
+   "strength": 0.563
+  },
+  {
+   "frame": 1758,
+   "strength": 0.763
+  },
+  {
+   "frame": 1770,
+   "strength": 0.422
+  },
+  {
+   "frame": 1781,
+   "strength": 0.928
+  }
+ ],
+ "seed": 11
+}
