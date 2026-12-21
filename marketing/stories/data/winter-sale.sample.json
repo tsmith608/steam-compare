@@ -1,0 +1,17 @@
+{
+  "sample": true,
+  "capturedAt": "2026-12-21T12:00:00Z",
+  "region": "US",
+  "currency": "USD",
+  "saleName": "Sample sale name",
+  "topSellers": [
+    { "appid": 1, "name": "Sample Game One", "discountPercent": 40, "originalPrice": 2999, "finalPrice": 1799 },
+    { "appid": 2, "name": "Sample Game Two With A Longer Name", "discountPercent": 0, "originalPrice": 0, "finalPrice": 0 },
+    { "appid": 3, "name": "Sample Game Three", "discountPercent": 75, "originalPrice": 3999, "finalPrice": 999 },
+    { "appid": 4, "name": "Sample Game Four", "discountPercent": 20, "originalPrice": 5999, "finalPrice": 4799 },
+    { "appid": 5, "name": "Sample Game Five", "discountPercent": 50, "originalPrice": 1999, "finalPrice": 999 }
+  ],
+  "estimates": { "3": { "owners": "1,000,000–2,000,000" } },
+  "demoGroup": { "players": 4, "ownedBySomeone": 2, "ownedByAll": ["Sample Game Two With A Longer Name"] },
+  "sources": [{ "label": "None: sample data for layout only", "url": "", "capturedAt": "2026-12-21T12:00:00Z" }]
+}

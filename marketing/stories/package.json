@@ -1,0 +1,21 @@
+{
+  "name": "webothplay-stories",
+  "private": true,
+  "type": "module",
+  "description": "Data-driven TikTok stories rendered with Remotion. See README.md.",
+  "scripts": {
+    "fetch:sale": "node scripts/fetch-sale.mjs",
+    "studio": "remotion studio src/index.jsx",
+    "render:sale": "node scripts/render.mjs WinterSale data/winter-sale.json out/winter-sale.mp4",
+    "render:sale:sample": "node scripts/render.mjs WinterSale data/winter-sale.sample.json out/winter-sale.SAMPLE.mp4 --sample"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/fonts": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  }
+}
