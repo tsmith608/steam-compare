@@ -55,7 +55,7 @@ function Ranking({ data }) {
             <div style={{ flex: 1, minWidth: 0 }}>
               <T style={{ fontWeight: 700, fontSize: g.name.length > 24 ? 38 : 46, lineHeight: 1.15 }}>{g.name}</T>
               <T style={{ fontSize: 32, color: C.ink2, marginTop: 6 }}>
-                {g.finalPrice === 0 ? "Free to play" : money(g.finalPrice, data.currency)}
+                {g.isFree ? "Free to play" : money(g.finalPrice, data.currency)}
                 {g.discountPercent > 0 && g.originalPrice ? <span style={{ color: C.ink3, textDecoration: "line-through", marginLeft: 14 }}>{money(g.originalPrice, data.currency)}</span> : null}
               </T>
             </div>
@@ -104,7 +104,7 @@ function Group({ data }) {
       </T>
       <T style={{ fontSize: 40, color: C.ink2, marginTop: 34, width: SAFE_W, lineHeight: 1.3, ...rise(f, 20) }}>
         Our example group of {g.players} already owns {g.ownedBySomeone} of these {data.topSellers.length}
-        {g.ownedByAll.length ? `, and all ${g.players} own ${g.ownedByAll.join(" and ")}` : ""}.
+        {g.ownedByAll.length ? `, and all ${g.players} own ${new Intl.ListFormat("en", { type: "conjunction" }).format(g.ownedByAll)}` : ""}.
       </T>
       <T style={{ position: "absolute", left: SAFE.left, top: SAFE.bottom - 70, fontFamily: "Archivo", fontWeight: 600, fontSize: 24, letterSpacing: 3, color: C.ink3 }}>
         EXAMPLE GROUP · FICTIONAL PLAYERS, REAL GAMES

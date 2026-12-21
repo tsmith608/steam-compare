@@ -22,24 +22,32 @@ async function getJson(url) {
   return res.json();
 }
 
-// 1. Steam's own top sellers, with prices and discounts (cents).
-const featuredUrl = `https://store.steampowered.com/api/featuredcategories?cc=${region}&l=english`;
-const featured = await getJson(featuredUrl);
-sources.push({ label: "Steam top sellers", url: featuredUrl, capturedAt: now });
-const items = (featured.top_sellers?.items || []).filter((g) => g.type === undefined || g.type === 0);
-const seen = new Set();
-const topSellers = items
-  .filter((g) => !seen.has(g.id) && seen.add(g.id))
-  .slice(0, 10)
-  .map((g) => ({
-    appid: g.id,
-    name: g.name,
-    discountPercent: g.discount_percent || 0,
-    originalPrice: g.original_price ?? g.final_price ?? null,
-    finalPrice: g.final_price ?? null,
-  }));
+// 1. Steam's top-selling games (games only, so no hardware), in Steam's own order,
+//    then each one's current price and discount from the store's app details.
+const listUrl = `https://store.steampowered.com/search/results/?filter=topsellers&category1=998&json=1&cc=${region}&l=english&count=15`;
+const list = await getJson(listUrl);
+sources.push({ label: "Steam top sellers (games)", url: listUrl, capturedAt: now });
+const ranked = (list.items || [])
+  .map((it) => ({ appid: Number(it.logo?.match(/\/apps\/(\d+)\//)?.[1]), name: it.name }))
+  .filter((g) => g.appid)
+  .slice(0, 10);
+const priceUrl = `https://store.steampowered.com/api/appdetails?appids=${ranked.map((g) => g.appid).join(",")}&filters=price_overview&cc=${region}`;
+const prices = await getJson(priceUrl);
+sources.push({ label: "Steam prices", url: priceUrl, capturedAt: now });
+let currency = "USD";
+const topSellers = ranked.map((g) => {
+  const po = prices[g.appid]?.data?.price_overview;
+  if (po?.currency) currency = po.currency;
+  return { ...g, priced: !!po, discountPercent: po?.discount_percent || 0, originalPrice: po ? po.initial : 0, finalPrice: po ? po.final : 0 };
+});
+// No price usually means free to play, but check Steam's own flag rather than assume.
+for (const g of topSellers.filter((x) => !x.priced)) {
+  const url = `https://store.steampowered.com/api/appdetails?appids=${g.appid}&filters=basic&cc=${region}`;
+  if ((await getJson(url))[g.appid]?.data?.is_free !== true) throw new Error(`${g.name} has no price and isn't marked free; check it by hand.`);
+  g.isFree = true;
+}
+for (const g of topSellers) delete g.priced;
 if (topSellers.length < 5) throw new Error(`Only ${topSellers.length} top sellers came back; not enough for the story.`);
-const currency = items[0]?.currency || "USD";
 
 // 2. Optional ownership estimates from SteamSpy (one request a second, as it asks).
 const estimates = {};
@@ -48,7 +56,7 @@ if (!process.argv.includes("--no-steamspy")) {
     for (const g of topSellers) {
       const url = `https://steamspy.com/api.php?request=appdetails&appid=${g.appid}`;
       const d = await getJson(url);
-      if (d?.owners) estimates[g.appid] = { owners: d.owners.replace(/ \.\. /, "–"), source: url };
+      if (d?.owners && !/^0\b/.test(d.owners)) estimates[g.appid] = { owners: d.owners.replace(/ \.\. /, "–"), source: url };
       await sleep(1100);
     }
     sources.push({ label: "SteamSpy ownership estimates", url: "https://steamspy.com/api.php", capturedAt: now });
